@@ -1,0 +1,30 @@
+CREATE TABLE IF NOT EXISTS finished (
+    id INT8 PRIMARY KEY,
+    product_id VARCHAR(255) NOT NULL UNIQUE,
+		name VARCHAR(255)
+		qty BIGINT NOT NULL DEFAULT 0,
+    version BIGINT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS raw (
+    id INT8 PRIMARY KEY,
+    raw_id VARCHAR(255) NOT NULL UNIQUE,
+		name VARCHAR(255),
+		qty BIGINT NOT NULL DEFAULT 0,
+    version BIGINT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS bill_of_materials (
+		qty INT8,
+		product_id VARCHAR(255) NOT NULL REFERENCES finished(product_id) ON DELETE CASCADE,
+		raw_id VARCHAR(255) NOT NULL REFERENCES raw(raw_id) ON DELETE CASCADE,
+		PRIMARY KEY(product_id, raw_id)
+);
+
+CREATE TABLE IF NOT EXISTS wip (
+		id INT8 PRIMARY KEY,
+		product_id VARCHAR(255),
+		prosess VARCHAR(255),
+		qty INT8,
+		version BIGINT
+);

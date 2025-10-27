@@ -1,0 +1,173 @@
+{
+	"info": {
+		"_postman_id": "150638dc-4ef9-4ce6-8aa8-975c26bf6040",
+		"name": "BE-Septiana Wahyuningsih",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "24736645",
+		"_collection_link": "https://speeding-firefly-692586.postman.co/workspace/Team-Workspace~a46fd908-574d-4df3-816a-43df6867ab41/collection/24736645-150638dc-4ef9-4ce6-8aa8-975c26bf6040?action=share&source=collection_link&creator=24736645"
+	},
+	"item": [
+		{
+			"name": "get warehouse by type",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/warehouse/wip",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"warehouse",
+						"wip"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "start production",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"productId\" : \"MEJA-01\",\r\n    \"prosess\" : \"finishing\",\r\n    \"qty\" : 1\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/production/start",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"production",
+						"start"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "start production",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"productId\" : \"MEJA-01\",\r\n    \"prosess\" : \"cutting\",\r\n    \"qty\" : 2\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/production/start",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"production",
+								"start"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"code\": \"200\",\r\n    \"message\": \"Success\",\r\n    \"data\": {\r\n        \"warehouse\": \"wip\",\r\n        \"stocks\": []\r\n    }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Production Time Calculation",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/production/calc/MEJA-01?qty=2",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"production",
+						"calc",
+						"MEJA-01"
+					],
+					"query": [
+						{
+							"key": "qty",
+							"value": "2"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Production Time Calculation",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/production/calc/MEJA-01?qty=2",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"production",
+								"calc",
+								"MEJA-01"
+							],
+							"query": [
+								{
+									"key": "qty",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"_postman_previewlanguage": "",
+					"header": [],
+					"cookie": [
+						{
+							"expires": "Invalid Date",
+							"domain": "",
+							"path": ""
+						}
+					],
+					"body": "{\r\n    \"code\": \"200\",\r\n    \"message\": \"Success\",\r\n    \"data\": {\r\n        \"productId\": \"MEJA-01\",\r\n        \"qty\": 2,\r\n        \"estimatedTimeMinutes\": 20,\r\n        \"processBreakdown\": {\r\n            \"cutting\": 4,\r\n            \"sawing\": 6,\r\n            \"finishing\": 10\r\n        }\r\n    }\r\n}"
+				},
+				{
+					"name": "get monitoing",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/monitoring",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"monitoring"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"code\": \"200\",\r\n    \"message\": \"Success\",\r\n    \"data\": {\r\n        \"rawmaterials\": [\r\n            {\r\n                \"material\": \"Bor Tangan\",\r\n                \"qty\": 8\r\n            },\r\n            {\r\n                \"material\": \"Kayu\",\r\n                \"qty\": 490\r\n            },\r\n            {\r\n                \"material\": \"Lem Kayu\",\r\n                \"qty\": 196\r\n            },\r\n            {\r\n                \"material\": \"Paku\",\r\n                \"qty\": 960\r\n            }\r\n        ],\r\n        \"warehouseProsess\": [\r\n            {\r\n                \"prosess\": \"cutting\",\r\n                \"qty\": 1\r\n            },\r\n            {\r\n                \"prosess\": \"sawing\",\r\n                \"qty\": 0\r\n            },\r\n            {\r\n                \"prosess\": \"finishing\",\r\n                \"qty\": 0\r\n            }\r\n        ],\r\n        \"finishedGood\": [\r\n            {\r\n                \"product\": \"Kursi\",\r\n                \"qty\": 0\r\n            },\r\n            {\r\n                \"product\": \"Meja\",\r\n                \"qty\": 1\r\n            }\r\n        ]\r\n    }\r\n}"
+				}
+			]
+		}
+	]
+}
